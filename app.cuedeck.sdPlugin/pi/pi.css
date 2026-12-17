@@ -1,0 +1,10 @@
+body { margin: 0; padding: 10px 14px; background: #2d2d2d; color: #d8d8d8; font: 12px/1.4 "Segoe UI", Arial, sans-serif; }
+.row { display: flex; align-items: center; margin-bottom: 8px; }
+.row.top { align-items: flex-start; }
+.row.top label { padding-top: 6px; }
+.row label { width: 94px; flex: none; text-align: right; padding-right: 10px; color: #969696; }
+.row input, .row select, .row textarea { flex: 1; min-width: 0; padding: 5px 6px; background: #3d3d3d; color: #d8d8d8; border: 1px solid #4a4a4a; border-radius: 2px; font: inherit; }
+.row textarea { resize: vertical; font-family: Consolas, monospace; white-space: pre; }
+.row input:focus, .row select:focus, .row textarea:focus { outline: none; border-color: #0078ff; }
+.hint { margin: 2px 0 10px 104px; color: #7d7d7d; font-size: 11px; }
+code { color: #b9b9b9; }

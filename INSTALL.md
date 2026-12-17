@@ -7,7 +7,25 @@ CueDeck has two halves that find each other by themselves:
 
 There is no OSC to configure and there are no IP addresses to type in.
 
-## What is in the download
+CueDeck is free. Get it from the [latest release](https://github.com/BerrisNO/CueDeck/releases/latest) on GitHub.
+
+## The quick way on Windows: the installer
+
+Run `CueDeck-Setup-<version>.exe`. It is not code-signed, so Windows may say "Windows protected your PC": choose
+**More info → Run anyway**. The installer:
+
+- installs the **Stream Deck plugin** (the Stream Deck app asks you to confirm),
+- copies `CueDeck.xml` and `CueDeck.lua` to grandMA3 onPC's plugin folder
+  (`C:\ProgramData\MALightingTechnology\gma3_library\datapools\plugins`),
+- puts the starter profiles, this guide as a PDF and a copy of the grandMA3 files in a **CueDeck** folder, reachable
+  from the Start menu.
+
+Then go on with **Import it into your show** below — that step happens inside grandMA3 and no installer can do it for
+you. Uninstalling (Settings → Apps) removes the files again; remove the Stream Deck plugin in the Stream Deck app.
+
+Everything else on this page is for installing by hand: on macOS, for a console, or from the zip.
+
+## What is in the zip
 
 | File | What it is |
 | --- | --- |
@@ -18,7 +36,10 @@ There is no OSC to configure and there are no IP addresses to type in.
 | `Profiles/CueDeck XL.streamDeckProfile` | A starter profile for Stream Deck XL. Optional. |
 | `Profiles/CueDeck Neo.streamDeckProfile` | A starter profile for Stream Deck Neo. Optional. |
 | `Profiles/CueDeck Mini.streamDeckProfile` | A starter profile for Stream Deck Mini. Optional. |
+| `CueDeck Install Guide.pdf` | This guide as a PDF, with pictures. |
 | `INSTALL.md` | This guide. |
+| `LICENSE.txt` | The licence (MIT). |
+| `CHANGELOG.md` | What is new in each version. |
 
 ## Requirements
 
@@ -118,10 +139,13 @@ CueDeck uses two UDP ports:
 
 | Port | Where | Used for |
 | --- | --- | --- |
-| UDP **8002** | on the grandMA3 machine | commands and requests from the Stream Deck |
+| UDP **8002** (or the next free one, up to 8010) | on the grandMA3 machine | commands and requests from the Stream Deck |
 | UDP **8001** | on the Stream Deck computer | answers from grandMA3, and the broadcast grandMA3 sends so it can be found |
 
 - When grandMA3 onPC and the Stream Deck are on the **same computer**, nothing needs to be set up.
+- If another program already uses 8002, CueDeck takes the next free port up to 8010 by itself and tells the Stream
+  Deck which one. The settings of the **Connection** key show the port in use. Under **Connection port** you can set
+  one by hand instead (for example to match a firewall rule), and **Restart grandMA3 plugin** restarts it from there.
 - Across a network, a firewall on either computer must allow these ports. If Windows or macOS asks whether Stream Deck
   or grandMA3 onPC may use the network, allow it (on Windows: for private networks).
 - grandMA3 announces itself with a broadcast every two seconds. Some networks — managed switches, guest Wi-Fi, VPNs —
@@ -162,8 +186,9 @@ The plugin stops when a show is loaded. Tap it again, or turn on autostart — a
 The two files are not in the folder grandMA3 is looking in. Check the folder path above, and that the right drive
 is selected in the import window. On a USB stick the `grandMA3` folder must be at the top level.
 
-**"Could not open port 8002".**
-Another program is using UDP port 8002, or a second grandMA3 on the same computer already runs CueDeck.
+**"Could not open port …".**
+Every port CueDeck tries (8002 to 8010, or the one set by hand) is in use by another program. Choose another port
+under **Connection port** in the settings of the **Connection** key.
 
 **The Connection key says "Update CueDeck in MA3".**
 The grandMA3 plugin and the Stream Deck plugin are different versions. See *Updating*.

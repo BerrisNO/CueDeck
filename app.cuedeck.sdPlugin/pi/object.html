@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="pi.css">
+  <style>
+    button { margin-left: 104px; padding: 6px 10px; background: #3d3d3d; color: #d8d8d8; border: 1px solid #555; border-radius: 3px; font: inherit; cursor: pointer; }
+    button:hover { background: #4a4a4a; }
+  </style>
+</head>
+<body>
+  <div class="row"><label for="type">Type</label>
+    <select id="type" data-setting="type" data-default="sequence">
+      <option value="sequence">Sequence</option>
+      <option value="xkey">X-key</option>
+      <option value="quickey">Quickey</option>
+    </select></div>
+
+  <!-- SEQUENCE: name band + active cue, Go+/Off … -->
+  <div id="seq">
+    <div class="row"><label for="target">Sequence</label><input id="target" data-setting="target" placeholder="Sequence 115"></div>
+    <div class="hint">The sequence directly (<code>Sequence 115</code>) or the executor it sits on.</div>
+    <div class="row"><label for="press">Press</label>
+      <select id="press" data-setting="press" data-default="Go+">
+        <option>Go+</option><option>Go-</option><option>Toggle</option><option>Top</option>
+        <option value="Flash">Flash (bump — on while held)</option>
+        <option value="Temp">Temp (on while held, with fade)</option>
+      </select></div>
+    <div class="row"><label for="hold">Long press</label>
+      <select id="hold" data-setting="hold" data-default="Off">
+        <option>Off</option><option>Go-</option><option>Top</option><option value="none">Nothing (fastest press)</option>
+      </select></div>
+    <div class="hint">With long press active, the press command is sent the moment you release the key. Does not apply to Flash and Temp — they turn
+      on when you press and off when you release.</div>
+  </div>
+
+  <!-- X-KEY: executor 191–198 / 291–298, picked from the list -->
+  <div id="xkey">
+    <div class="row"><label for="exec">X-key</label>
+      <select id="exec" data-setting="exec"><option value="">Loading from MA3 …</option></select></div>
+    <div class="hint" id="xstatus">The list shows only X-keys (executor 191–198 and 291–298) that have content in the show open in MA3.</div>
+    <div class="row"><label for="follow">Page</label>
+      <select id="follow" data-setting="follow" data-default="no">
+        <option value="no">Fixed — always this page</option>
+        <option value="yes">Follow the page active in MA3</option>
+      </select></div>
+    <div class="row"><label for="xpress">Press</label>
+      <select id="xpress" data-setting="xpress" data-default="ma3">
+        <option value="ma3">As the key is set up in MA3</option>
+        <option>Go+</option><option>Go-</option><option>Toggle</option><option>Top</option><option>On</option><option>Off</option>
+        <option value="Flash">Flash (on while held)</option>
+        <option value="Temp">Temp (on while held, with fade)</option>
+      </select></div>
+    <div class="hint">The function is shown top-right on the key. Flash and Temp turn off when you release.</div>
+  </div>
+
+  <!-- QUICKEY: the show's own Quickeys -->
+  <div id="qk">
+    <div class="row"><label for="no">Quickey</label>
+      <select id="no" data-setting="no"><option value="">Auto — follows the position</option></select></div>
+    <div class="hint" id="qstatus">The list is loaded from the show open in MA3.</div>
+    <div class="row"><label for="offset">Offset</label><input id="offset" data-setting="offset" data-default="0" type="number" min="0" max="500" step="1"></div>
+    <div class="hint">Applies to Auto: the first key on the page = Quickey 1 + offset. The key is grey when the number doesn't exist in the show.</div>
+    <button id="create" type="button">Create standard Quickeys in this show</button>
+    <div class="hint">Creates Store, Update, Edit, Delete, Clear, Oops, Esc, Please, Blind, Go+ … as Quickey 1–28, but only on
+      numbers that are free. Existing Quickeys are untouched.</div>
+  </div>
+
+  <!-- Shared name (sequence / X-key) -->
+  <div class="row" id="labelrow"><label for="label">Name</label><input id="label" data-setting="label" placeholder="(from MA3)"></div>
+
+  <script src="pi.js"></script>
+  <script>
+    function applyType() {
+      const t = settings.type || 'sequence';
+      document.getElementById('seq').style.display = t === 'sequence' ? '' : 'none';
+      document.getElementById('xkey').style.display = t === 'xkey' ? '' : 'none';
+      document.getElementById('qk').style.display = t === 'quickey' ? '' : 'none';
+      document.getElementById('labelrow').style.display = t === 'quickey' ? 'none' : '';   // name applies to sequence/X-key
+    }
+
+    let lastX = null, lastQ = null, lastAuto = null;
+
+    function drawX(items) {
+      const select = document.getElementById('exec');
+      const current = settings.exec ?? '';
+      select.length = 0;
+      select.add(new Option(items.length ? 'Pick an X-key …' : 'No X-keys with content', ''));
+      for (const x of items) { const [page, no] = x.exec.split('.'); select.add(new Option(`Page ${page} · ${no} · ${x.name}`, x.exec)); }
+      if (current && !items.some(x => x.exec === current)) select.add(new Option(`${current} – (empty in this show)`, current));
+      select.value = current;
+      document.getElementById('xstatus').textContent = items.length
+        ? `${items.length} X-keys with content in the show.`
+        : 'No X-keys with content found (executor 191–198 and 291–298). Is MA3 connected?';
+    }
+
+    function drawQ(quickeys, auto) {
+      const select = document.getElementById('no');
+      const current = settings.no ?? '';
+      select.length = 1;                                   // keep "Auto"
+      select.options[0].textContent = auto ? `Auto — follows the position (now Quickey ${auto})` : 'Auto — follows the position';
+      for (const q of quickeys) select.add(new Option(`${q.no} – ${q.name}`, String(q.no)));
+      if (current !== '' && !quickeys.some(q => String(q.no) === String(current))) select.add(new Option(`${current} – (not in this show)`, String(current)));
+      select.value = String(current);
+      document.getElementById('qstatus').textContent = quickeys.length
+        ? `${quickeys.length} Quickeys in this show.`
+        : 'This show has no Quickeys yet — create them in MA3, or use the button below.';
+    }
+
+    window.onSettings = () => { applyType(); if (lastX) drawX(lastX); if (lastQ) drawQ(lastQ, lastAuto); };
+    window.onPluginMessage = payload => {
+      if (payload.xkeys) { lastX = payload.xkeys.items || []; drawX(lastX); }
+      if (payload.quickeys) { lastQ = payload.quickeys; if (payload.auto != null) lastAuto = payload.auto; drawQ(lastQ, lastAuto); }
+    };
+    document.getElementById('create').addEventListener('click', () => sendToPlugin({ type: 'createStandard' }));
+  </script>
+</body>
+</html>

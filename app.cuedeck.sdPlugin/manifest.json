@@ -1,0 +1,260 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "Name": "CueDeck",
+  "Version": "1.0.0.0",
+  "Author": "CueDeck",
+  "UUID": "app.cuedeck",
+  "Description": "CueDeck — control grandMA3 from your Stream Deck. Executor faders, programmer encoders, cue lists with live names, MAtricks effect wheels, and your show's own Quickeys. Auto-connects — no OSC, no IP addresses.",
+  "Category": "CueDeck",
+  "CategoryIcon": "imgs/category",
+  "Icon": "imgs/plugin",
+  "CodePath": "plugin.js",
+  "SDKVersion": 2,
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    },
+    {
+      "Platform": "mac",
+      "MinimumVersion": "13"
+    }
+  ],
+  "Nodejs": {
+    "Version": "24"
+  },
+  "Actions": [
+    {
+      "UUID": "app.cuedeck.connection",
+      "Name": "Connection",
+      "Tooltip": "Shows whether the Stream Deck is in contact with grandMA3, and which show is open. In the settings you choose which grandMA3 to connect to — they appear by themselves once the CueDeck plugin is running in MA3.",
+      "Icon": "imgs/action-connection",
+      "Controllers": [
+        "Keypad"
+      ],
+      "PropertyInspectorPath": "pi/connection.html",
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "imgs/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "UUID": "app.cuedeck.pages",
+      "Name": "Page Wheel",
+      "Tooltip": "Put it on dial 4. Rotate = scroll through pages (Features, Groups, Quickeys, Presets …) that fill the Slot keys. Push = first page. Hold and rotate = scroll further within the same source. On a key it is a mode key: press to make the Slot keys show its page, press again for its next page.",
+      "Icon": "imgs/action-pages",
+      "Controllers": [
+        "Encoder",
+        "Keypad"
+      ],
+      "PropertyInspectorPath": "pi/pages.html",
+      "States": [
+        {
+          "Image": "imgs/key"
+        }
+      ],
+      "Encoder": {
+        "layout": "layouts/knob.json",
+        "Icon": "imgs/dial-pages",
+        "TriggerDescription": {
+          "Rotate": "Next / previous page",
+          "Push": "First page (hold + rotate = scroll the source)",
+          "Touch": "Next page",
+          "LongTouch": "First page"
+        }
+      }
+    },
+    {
+      "UUID": "app.cuedeck.slot",
+      "Name": "Slot",
+      "Tooltip": "Needs no settings: shows object no. n from the page the Page Wheel (or a mode key) is on, with the object's Appearance and name from MA3. Press does whatever suits the object (select group, Go+ sequence, apply preset, press Quickey, executor key …). A Slot can also start its own range, e.g. Page 1.201.",
+      "Icon": "imgs/action-slot",
+      "Controllers": [
+        "Keypad"
+      ],
+      "PropertyInspectorPath": "pi/slot.html",
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "imgs/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "UUID": "app.cuedeck.command",
+      "Name": "Command",
+      "Tooltip": "Sends a grandMA3 command on press (and optionally on release).",
+      "Icon": "imgs/action-cmd",
+      "Controllers": [
+        "Keypad"
+      ],
+      "PropertyInspectorPath": "pi/command.html",
+      "States": [
+        {
+          "Image": "imgs/key",
+          "TitleAlignment": "middle"
+        }
+      ]
+    },
+    {
+      "UUID": "app.cuedeck.sequence",
+      "Name": "Object",
+      "Tooltip": "One object from the show on a key. Choose the type in the settings: Sequence (name + active cue, Go+/Off), X-key (executor 191–198/291–298) or Quickey. Shows the name and Appearance from MA3.",
+      "Icon": "imgs/action-seq",
+      "Controllers": [
+        "Keypad"
+      ],
+      "PropertyInspectorPath": "pi/object.html",
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "imgs/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "UUID": "app.cuedeck.cues",
+      "Name": "Cue Picker",
+      "Tooltip": "Put it on a dial. Rotate = scroll through a sequence's cues (nothing runs while you scroll), push = go to the cue shown. The touch strip shows the cue number and name.",
+      "Icon": "imgs/action-cues",
+      "Controllers": [
+        "Encoder",
+        "Keypad"
+      ],
+      "PropertyInspectorPath": "pi/cues.html",
+      "States": [
+        {
+          "Image": "imgs/key"
+        }
+      ],
+      "Encoder": {
+        "layout": "layouts/knob.json",
+        "Icon": "imgs/dial-cues",
+        "TriggerDescription": {
+          "Rotate": "Scroll the cues",
+          "Push": "Go to the cue shown",
+          "Touch": "Go+",
+          "LongTouch": "Off"
+        }
+      }
+    },
+    {
+      "UUID": "app.cuedeck.matricks",
+      "Name": "Parameter Wheel",
+      "Tooltip": "Put it on a dial. Rotate = scroll through parameters, push = adjust, rotate = change the value on every object with a tag. Simple mode: pick a tag + tick MAtricks properties (nothing typed by hand). Advanced mode: write the parameters freely.",
+      "Icon": "imgs/action-matricks",
+      "Controllers": [
+        "Encoder",
+        "Keypad"
+      ],
+      "PropertyInspectorPath": "pi/paramwheel.html",
+      "States": [
+        {
+          "Image": "imgs/key"
+        }
+      ],
+      "Encoder": {
+        "layout": "layouts/knob.json",
+        "Icon": "imgs/dial-matricks",
+        "TriggerDescription": {
+          "Rotate": "Scroll the parameters / change the value",
+          "Push": "Adjust / back to the list",
+          "Touch": "Adjust / back to the list"
+        }
+      }
+    },
+    {
+      "UUID": "app.cuedeck.look",
+      "Name": "MAtricks Look",
+      "Tooltip": "A ready-made MAtricks setup on one key: Swipe →, Swipe ←, Center Out, Center In, Random or Together. Pick a tag from the show; the key sets the direction on every MAtricks with that tag, and lights green on the look that is active now.",
+      "Icon": "imgs/action-look",
+      "Controllers": [
+        "Keypad"
+      ],
+      "PropertyInspectorPath": "pi/look.html",
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "imgs/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "UUID": "app.cuedeck.feature",
+      "Name": "Select",
+      "Tooltip": "Selects something in MA3 on press. Choose the type in the settings: Feature group (Dimmer, Position, Gobo … – the encoder wheels follow) or Fixture group from the show (puts the fixtures in the programmer). A fixture group can also open as a folder: group 3 fills the Slot keys with its sub-groups 300–310.",
+      "Icon": "imgs/action-feature",
+      "Controllers": [
+        "Keypad"
+      ],
+      "PropertyInspectorPath": "pi/select.html",
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "imgs/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "UUID": "app.cuedeck.encoder",
+      "Name": "Encoder",
+      "Tooltip": "The dial works like an encoder on the console: changes an attribute (Dimmer, Pan, Tilt …) on the selected fixtures. Empty attribute = follows the feature selected in MA3.",
+      "Icon": "imgs/action-enc",
+      "Controllers": [
+        "Encoder",
+        "Keypad"
+      ],
+      "PropertyInspectorPath": "pi/encoder.html",
+      "States": [
+        {
+          "Image": "imgs/key"
+        }
+      ],
+      "Encoder": {
+        "layout": "layouts/knob.json",
+        "Icon": "imgs/dial-enc",
+        "TriggerDescription": {
+          "Rotate": "Change the value on the selected fixtures",
+          "Push": "Press = next function (G1, Wheel Spin …). Hold + rotate = fine adjust",
+          "Touch": "Next page of attributes (Gobo 1/2 …)"
+        }
+      }
+    },
+    {
+      "UUID": "app.cuedeck.fader",
+      "Name": "Fader",
+      "Tooltip": "A dial that controls an executor fader (group master, speed master, sequence). On a key: off / back to the previous level.",
+      "Icon": "imgs/action-fader",
+      "Controllers": [
+        "Encoder",
+        "Keypad"
+      ],
+      "PropertyInspectorPath": "pi/fader.html",
+      "States": [
+        {
+          "Image": "imgs/key"
+        }
+      ],
+      "Encoder": {
+        "layout": "layouts/knob.json",
+        "Icon": "imgs/dial",
+        "TriggerDescription": {
+          "Rotate": "Adjust level",
+          "Push": "Off / back to the previous level (hold + rotate = pick a cue to load)",
+          "Touch": "Off / back to the previous level",
+          "LongTouch": "Full (100%)"
+        }
+      }
+    }
+  ]
+}

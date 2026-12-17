@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="pi.css">
+</head>
+<body>
+  <div class="row"><label for="press">On press</label><input id="press" data-setting="press" placeholder="Macro 640"></div>
+  <div class="hint">A normal MA3 command, e.g. <code>Macro 640</code>, <code>Go+ Sequence 115</code> or <code>Blind</code>.</div>
+  <div class="row"><label for="release">On release</label><input id="release" data-setting="release" placeholder="(optional)"></div>
+  <div class="hint">Optional — sent when the key is released (e.g. for flash).</div>
+  <div class="row"><label for="label">Name</label><input id="label" data-setting="label" placeholder="(Stream Deck's own title)"></div>
+  <div class="hint">Write a name here and the key draws itself in the same style as the other CueDeck keys. Leave it empty to use the
+    title and picture you set in Stream Deck.</div>
+  <script src="pi.js"></script>
+</body>
+</html>

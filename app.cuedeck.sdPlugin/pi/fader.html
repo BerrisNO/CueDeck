@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="pi.css">
+</head>
+<body>
+  <div class="row"><label for="target">Target</label><input id="target" data-setting="target" placeholder="Page 1.201"></div>
+  <div class="hint">An executor (<code>Page 1.201</code> — silent and fastest), or the object directly:
+    <code>Master 2.1</code> = Grand Master, <code>Master 3.1</code> = Speed 1, <code>Sequence 61</code> = the sequence's master.
+    A direct target goes through the command line and shows in the history.</div>
+  <div class="row"><label for="label">Name</label><input id="label" data-setting="label" placeholder="(from MA3)"></div>
+  <div class="row"><label for="step">% per click</label><input id="step" data-setting="step" data-default="2" type="number" min="0.5" max="25" step="0.5"></div>
+  <div class="row"><label for="mode">Type</label>
+    <select id="mode" data-setting="mode" data-default="master">
+      <option value="master">Normal fader (Master)</option>
+      <option value="size">Size (Temp fader, shown inverted)</option>
+    </select></div>
+  <div class="hint">MA3 has no size master. "Size" is built with a sequence that holds Pan/Tilt at <i>relative 0</i> on an executor with a
+    <b>Temp</b> fader: the higher the fader, the less movement. With "Size" the dial controls the Temp fader and shows it inverted,
+    so 100% = full size and 0% = completely still.</div>
+  <div class="row"><label for="hold">Hold + turn</label>
+    <select id="hold" data-setting="hold" data-default="load">
+      <option value="load">Load a cue (runs on the next Go+)</option>
+      <option value="goto">Go to a cue at once</option>
+      <option value="off">Nothing</option>
+    </select></div>
+  <div class="hint">When the target holds a sequence: push the dial in, keep it in and turn to step through the cues — the screen shows
+    the cue before, the chosen one and the next. Release to load it (or go to it). Not used for "Size".</div>
+  <div class="hint">Press = off / back to the previous level. Long press on the screen = 100%.</div>
+  <script src="pi.js"></script>
+</body>
+</html>

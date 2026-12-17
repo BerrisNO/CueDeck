@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="pi.css">
+</head>
+<body>
+  <div class="row"><label for="type">Type</label>
+    <select id="type" data-setting="type" data-default="feature">
+      <option value="feature">Feature group (Dimmer, Position …)</option>
+      <option value="group">Fixture group (from the show)</option>
+    </select></div>
+
+  <!-- FEATURE GROUP: the encoder wheels follow the choice -->
+  <div id="feat">
+    <div class="row"><label for="group">Feature</label>
+      <select id="group" data-setting="group" data-default="Dimmer">
+        <option>Dimmer</option><option>Position</option><option>Gobo</option><option>Color</option><option>Beam</option>
+        <option>Focus</option><option>Control</option><option>Shapers</option><option>Video</option>
+      </select></div>
+    <div class="hint">Press selects the group in MA3, and the Encoder dials show the group's attributes. If the group has more than you have dials,
+      the key shows the page (1/2) – press it again for the next page.</div>
+  </div>
+
+  <!-- FIXTURE GROUP: loaded live from the show -->
+  <div id="grp">
+    <div class="row"><label for="fixgroup">Group</label>
+      <select id="fixgroup" data-setting="fixgroup"><option value="">Loading from MA3 …</option></select></div>
+    <div class="hint" id="gstatus">The list shows the groups that exist in the show open in MA3. Press selects the group (puts the fixtures in the programmer).</div>
+    <div class="row"><label for="folder">Sub-groups</label>
+      <select id="folder" data-setting="folder" data-default="">
+        <option value="">Don't show</option>
+        <option value="row">On this row — the Slot keys to the right</option>
+        <option value="open">As a folder — press opens it</option>
+        <option value="both">As a folder — press selects the group and opens it</option>
+      </select></div>
+    <div class="hint">Sub-groups are the groups numbered after this one: group 3 has 300–310, group 4 has 400–410. They are read live
+      from the show, so a new group 305 appears by itself; numbers that don't exist are dimmed.</div>
+    <div class="hint"><b>On this row:</b> put Slot keys to the right of this key, as many as you like. The first shows 300, the next 301,
+      and so on — so each row of the Stream Deck is one group. Pressing this key selects the whole group.<br>
+      <b>As a folder:</b> one shared set of Slot keys shows whichever folder you opened last. The square lights green on the open
+      folder, and it stays open until you open another one or use the Page Wheel.</div>
+  </div>
+
+  <div class="row"><label for="label">Name</label><input id="label" data-setting="label" placeholder="(from MA3)"></div>
+  <div class="hint">Leave the name empty to show the feature/group name and colour from MA3.</div>
+
+  <script src="pi.js"></script>
+  <script>
+    function applyType() {
+      const t = settings.type || 'feature';
+      document.getElementById('feat').style.display = t === 'group' ? 'none' : '';
+      document.getElementById('grp').style.display = t === 'group' ? '' : 'none';
+    }
+    let lastGroups = null;
+    function drawGroups(items) {
+      const select = document.getElementById('fixgroup');
+      const current = settings.fixgroup ?? '';
+      select.length = 0;
+      select.add(new Option(items.length ? 'Pick a group …' : 'No groups in the show', ''));
+      for (const g of items) select.add(new Option(`${g.no} · ${g.name}`, String(g.no)));
+      if (current && !items.some(g => String(g.no) === String(current))) select.add(new Option(`${current} – (not in this show)`, current));
+      select.value = current;
+      document.getElementById('gstatus').textContent = items.length
+        ? `${items.length} groups in the show. Press selects the group.`
+        : 'No groups found. Is MA3 connected, and does the show have groups?';
+    }
+    window.onSettings = () => { applyType(); if (lastGroups) drawGroups(lastGroups); };
+    window.onPluginMessage = payload => {
+      if (payload.groups) { lastGroups = payload.groups.items || []; drawGroups(lastGroups); }
+    };
+  </script>
+</body>
+</html>

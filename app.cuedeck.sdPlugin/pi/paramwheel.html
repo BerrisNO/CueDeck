@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="pi.css">
+  <style>
+    .checks { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 3px 10px; }
+    .checks label { width: auto; text-align: left; padding: 0; color: #d8d8d8; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+    .checks input { flex: none; width: auto; margin: 0; }
+  </style>
+</head>
+<body>
+  <div class="row"><label for="mode">Mode</label>
+    <select id="mode" data-setting="mode" data-default="">
+      <option value="">Simple — MAtricks with a tag</option>
+      <option value="advanced">Advanced — free list</option>
+    </select></div>
+
+  <!-- SIMPLE: pick a tag from the show + tick which MAtricks properties the dial scrolls between -->
+  <div id="simple">
+    <div class="row"><label for="tag">Tag</label>
+      <select id="tag" data-setting="tag"><option value="">Loading from MA3 …</option></select></div>
+    <div class="hint" id="status">The list shows the tags in the show open in MA3. The dial changes every MAtricks that has the tag you pick.</div>
+    <div class="row"><label for="axis">Axis</label>
+      <select id="axis" data-setting="axis" data-default="X"><option>X</option><option>Y</option><option>Z</option></select></div>
+    <div class="row top"><label>Parameters</label><div class="checks" id="params"></div></div>
+    <div class="hint">What you tick is what you can scroll between on the dial. The dial knows the properties and limits itself — nothing is typed by hand.</div>
+    <div class="hint"><b>Fade In</b> = Fade From and Fade To set the same. <b>Swipe Time</b> = the time a swipe takes across the fixtures; the direction
+      is kept (set it with the "MAtricks Look" keys). <b>Fade Out</b> = the time the light takes to fade out when the sequence is switched off —
+      it lives in the sequence, so give the <i>sequences</i> the same tag: <code>Assign Tag "FX_BUMP" At Sequence 71</code>.
+      Times work on <b>Temp</b> keys in MA3; <b>Flash</b> uses no times.</div>
+    <div class="hint">Give a MAtricks the tag in MA3: <code>Assign Tag "SFX_WINGS" At MAtricks 5</code>, or in the object's Edit window.
+      If the tag no longer exists, the dial changes nothing and shows "No MAtricks with tag …".</div>
+  </div>
+
+  <!-- ADVANCED: write the parameters freely, the way you would in an MA3 macro -->
+  <div id="advanced">
+    <div class="row top"><label for="entries">Parameters</label>
+      <textarea id="entries" data-setting="entries" rows="7" spellcheck="false" placeholder="Wings = MAtricks Tag &quot;SFX_WINGS&quot; Property &quot;XWings&quot; | 0..8"></textarea></div>
+    <div class="hint">One parameter per line — write it the way you would in an MA3 macro, with <code>Name =</code> in front and
+      the range <code>| from..to</code> at the back:<br>
+      <code>Wings = Set MAtricks 1 Thru 20 Property "XWINGS" "5" If Tag "SFX_WINGS" | 0..8</code><br>
+      <code>Phase = Set MAtricks Thru Property "PhaseToX" "0" If Tag "SFX_PHASE" | 0..720 step 45</code><br>
+      The dial changes the property on <b>every</b> object in the range that has the tag, and shows the value MA3 actually has. The number in the line
+      ("5") is not used. The short form <code>Wings = MAtricks Tag "SFX_WINGS" Property "XWings"</code> works too.</div>
+    <div class="hint"><b>Typo-safe:</b> if the tag doesn't exist, nothing happens (the strip shows "No MAtricks with tag …") — no "Dummy" tag needed.
+      The pool can be MAtricks, Sequence, Group, Macro, World, Filter, Timecode, Timer, Layout.</div>
+    <div class="hint">A line can also be a plain command where <code>{v}</code> is replaced with the value:
+      <code>Rate = Master 3.2 At {v} | 0..100 step 5</code>. Such values can't be read back from MA3.</div>
+  </div>
+
+  <div class="row"><label for="label">Name</label><input id="label" data-setting="label" placeholder="(the tag name)"></div>
+  <div class="hint">Rotate = scroll between the parameters · push the dial in (or tap the touch strip) = adjust — the value turns green, and
+    turning changes it · push in again = back to the list (happens by itself after ten seconds).</div>
+
+  <script src="pi.js"></script>
+  <script>
+    let paramList = [], defaults = '';
+    const chosen = () => new Set(String(settings.params ?? defaults).split(',').filter(Boolean));
+
+    function drawParams() {
+      const box = document.getElementById('params');
+      const on = chosen();
+      box.textContent = '';
+      for (const p of paramList) {
+        const label = document.createElement('label');
+        const input = document.createElement('input');
+        input.type = 'checkbox';
+        input.checked = on.has(p.key);
+        input.addEventListener('change', () => {
+          const now = chosen();
+          if (input.checked) now.add(p.key); else now.delete(p.key);
+          settings.params = paramList.filter(x => now.has(x.key)).map(x => x.key).join(',');     // keep the order from the list
+          saveSettings();
+        });
+        label.append(input, p.name);
+        box.append(label);
+      }
+    }
+
+    function drawTags(tags, connected) {
+      const select = document.getElementById('tag');
+      const current = settings.tag ?? '';
+      select.length = 0;
+      select.add(new Option(tags.length ? 'Pick a tag …' : 'No tags in the show', ''));
+      for (const t of tags) {
+        const count = t.count === 0 ? 'no MAtricks yet' : t.count === 1 ? '1 MAtricks' : `${t.count} MAtricks`;
+        select.add(new Option(`${t.name} · ${count}`, t.name));
+      }
+      if (current && !tags.some(t => t.name.toLowerCase() === current.toLowerCase())) select.add(new Option(connected ? `${current} – (not in this show)` : current, current));
+      select.value = [...select.options].find(o => o.value.toLowerCase() === current.toLowerCase())?.value ?? '';
+      document.getElementById('status').textContent = !connected
+        ? 'No contact with MA3 — start CueDeck in MA3 and the tags will load.'
+        : tags.length
+          ? 'The tags in the show open in MA3. The dial changes every MAtricks that has the tag you pick.'
+          : 'The show has no tags yet. Create one in MA3: Store Tag "SFX_WINGS", and give it to the MAtricks objects.';
+    }
+
+    function applyMode() {
+      const advanced = (settings.mode || '') === 'advanced';
+      document.getElementById('simple').style.display = advanced ? 'none' : '';
+      document.getElementById('advanced').style.display = advanced ? '' : 'none';
+    }
+
+    let lastTags = null, lastConnected = false;             // null = haven't heard from the plugin yet ("Loading from MA3 …" stays)
+    window.onSettings = () => { applyMode(); drawParams(); if (lastTags) drawTags(lastTags, lastConnected); };
+    window.onPluginMessage = payload => {
+      if (payload.params) { paramList = payload.params; defaults = payload.defaults || ''; drawParams(); }
+      if (payload.tags) { lastTags = payload.tags; lastConnected = !!payload.connected; drawTags(lastTags, lastConnected); }
+    };
+  </script>
+</body>
+</html>

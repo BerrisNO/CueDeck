@@ -1,0 +1,10 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/layout.json",
+  "id": "ma3deck-cue-picker",
+  "items": [
+    { "key": "title", "type": "text", "rect": [12, 6, 176, 20], "font": { "size": 14, "weight": 400 }, "color": "#9AA7B8", "alignment": "center", "text-overflow": "ellipsis" },
+    { "key": "cueno", "type": "text", "rect": [12, 26, 176, 32], "font": { "size": 26, "weight": 700 }, "color": "#FFFFFF", "alignment": "center" },
+    { "key": "cuename", "type": "text", "rect": [6, 58, 188, 22], "font": { "size": 15, "weight": 400 }, "color": "#FFFFFF", "alignment": "center", "text-overflow": "ellipsis" },
+    { "key": "indicator", "type": "bar", "rect": [16, 86, 168, 6], "value": 0, "subtype": 0, "border_w": 0, "bar_bg_c": "#2A3648", "bar_fill_c": "#FFFFFF" }
+  ]
+}

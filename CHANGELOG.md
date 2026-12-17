@@ -2,6 +2,19 @@
 
 All notable changes to CueDeck are listed here, newest first. Dates are year‑month‑day.
 
+## 1.0.0 — 2026‑12‑17
+
+**CueDeck is now free and open source.**
+
+- The whole source — the Stream Deck plugin, the grandMA3 plugin, the starter profiles and the build scripts — is
+  on GitHub under the MIT licence.
+- **New: a Windows installer** (`CueDeck-Setup-1.0.0.exe`). It installs the Stream Deck plugin, puts the two
+  grandMA3 files in grandMA3's plugin library, and places the starter profiles and the install guide in a CueDeck
+  folder. Importing the plugin into your show is still one step in grandMA3 itself.
+- The zip with every file stays available, for macOS and for consoles (USB stick).
+- The grandMA3 plugin can list the executor pages that have something on them (used by CueDeck X‑Touch). Nothing
+  changes for the Stream Deck.
+
 ## 0.3.0 — 2026‑10‑14
 
 **Smarter port handling, and a new Settings popup.**

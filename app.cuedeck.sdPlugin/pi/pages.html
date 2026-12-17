@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="pi.css">
+</head>
+<body>
+  <div class="row top"><label for="pages">Pages</label>
+    <textarea id="pages" data-setting="pages" rows="7" spellcheck="false" placeholder="Features&#10;Groups = Group 1&#10;Keys = Quickey 1"></textarea></div>
+  <div class="hint">One page per line: <code>Name = Source</code> (the name can be left out). The source is <code>Features</code>, or an object in the show
+    to count on from: <code>Group 1</code>, <code>Quickey 1</code>, <code>Preset 2.1</code>, <code>Sequence 101</code>, <code>Macro 1</code>.
+    Slot key 1 shows the source's first object, slot 2 the next, and so on. Common spellings are accepted (<code>Quickkey</code>,
+    <code>Groups</code>, <code>Seq</code>); if the wheel doesn't understand a line, it shows "Unknown source" on that page.</div>
+  <div class="hint">Press does whatever suits the object (group = select, sequence = Go+ and long press = Off, preset = apply, Quickey = press).
+    For something else, write it in front: <code>Bumps = Flash Sequence 9801</code>, <code>Base = Toggle Sequence 9801</code>
+    (also <code>Temp</code>, <code>Go-</code>, <code>Top</code>, <code>Select</code>). <code>Features 5</code> starts on the fifth group (Beam).</div>
+  <div class="hint"><code>Folders</code> makes one page per group 1–10 that exists in the show, named after the group, showing its sub-groups:
+    group 3 "Spots" becomes a page "Spots" with groups 300–310, group 4 a page with 400–410. Nothing to type — the pages follow the show.
+    Another range: <code>Folders 1-20</code>.</div>
+  <div class="hint">An executor works as a source too: <code>Playbacks = Page 1.201</code> shows executor 201, 202 … as MA3 draws them, and a press
+    does what the key is set to in MA3. <code>Page *.201</code> follows the page that is active in MA3.</div>
+  <div class="hint">Rotate = next / previous page · push = first page · hold and rotate = scroll further within the same source
+    (e.g. Group 7–12) · tap the touch strip = next page.</div>
+  <div class="hint">On a key this is a mode key. Put several in a row, each with its own page: pressing one makes the Slot keys on that deck
+    show its page, and its square lights up. With more than one line, pressing the lit key again steps to its next page.</div>
+  <script src="pi.js"></script>
+</body>
+</html>

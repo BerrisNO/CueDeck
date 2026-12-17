@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="pi.css">
+</head>
+<body>
+  <div class="row"><label for="press">Press</label>
+    <select id="press" data-setting="press" data-default="">
+      <option value="">Automatic — what suits the object</option>
+      <option>Go+</option><option>Go-</option><option>Toggle</option><option>Top</option><option>On</option><option>Off</option>
+      <option value="Flash">Flash (on while held)</option>
+      <option value="Temp">Temp (on while held, with fade)</option>
+      <option>Select</option>
+    </select></div>
+  <div class="hint">Automatic: a group is selected, a preset is applied, a sequence gets Go+ (long press = Off), and an executor does
+    what its key is set to in MA3. Pick a function here to always send that one from this key, whatever it shows. It is
+    written at the bottom of the key.</div>
+  <div class="row"><label for="source">Start a range</label><input id="source" data-setting="source" placeholder="(follows the Page Wheel)"></div>
+  <div class="hint">Leave empty and the key follows the Page Wheel or the mode key on this deck.</div>
+  <div class="hint">To pin a range here instead, write its first object: <code>Page 1.201</code>, <code>Group 1</code>, <code>Sequence 101</code>,
+    <code>Preset 4.1</code>, <code>Features</code>. This key shows that object, and the Slot keys after it (left to right, then the next row)
+    count on — 202, 203 … — until another Slot starts its own range. So you set the start number in one place.</div>
+  <div class="hint"><code>Page *.201</code> is executor 201 on whichever page is active in MA3. An executor key does what its key is set to in MA3;
+    write a function in front to override it: <code>Flash Page 1.201</code> (also <code>Temp</code>, <code>Toggle</code>, <code>Go+</code>, <code>Off</code> …).</div>
+  <script src="pi.js"></script>
+</body>
+</html>

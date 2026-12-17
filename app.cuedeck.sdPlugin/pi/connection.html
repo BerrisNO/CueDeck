@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="pi.css">
+  <style>
+    .status { margin: 0 0 10px 104px; padding: 6px 8px; border-radius: 3px; background: #3d3d3d; }
+    .status.ok { background: #2f4a35; color: #cfe8d2; }
+    .status.bad { background: #4a3a2a; color: #f0d9b5; }
+    .section { margin: 16px 0 6px; padding-top: 10px; border-top: 1px solid #3d3d3d; color: #d8d8d8; font-weight: 600; }
+    ol.steps { margin: 0 0 10px; padding-left: 20px; color: #a8a8a8; font-size: 11px; }
+    ol.steps li { margin-bottom: 8px; }
+    ol.steps b { color: #d8d8d8; font-weight: 600; }
+    ol.steps code { word-break: break-all; }
+    dl.places { margin: 4px 0 0; }
+    dl.places dt { margin-top: 4px; color: #b9b9b9; }
+    dl.places dd { margin: 0; }
+    button { margin: 5px 0 2px; padding: 5px 12px; background: #3d3d3d; color: #d8d8d8; border: 1px solid #5a5a5a; border-radius: 3px; font: inherit; cursor: pointer; }
+    button:hover { background: #4a4a4a; }
+    .result { word-break: break-all; }
+    .result.ok { color: #cfe8d2; }
+    .result.bad { color: #f0d9b5; }
+    .note { margin: 0 0 10px; color: #7d7d7d; font-size: 11px; }
+  </style>
+</head>
+<body>
+  <div class="status" id="status">Looking for grandMA3 …</div>
+  <div class="row"><label for="host">grandMA3</label>
+    <select id="host"><option value="auto">Automatic</option></select></div>
+  <div class="hint">The list shows every grandMA3 on the network where the CueDeck plugin is running. "Automatic" picks the MA3 on
+    this machine if there is one, otherwise the one you used last.</div>
+  <div class="row"><label for="manual">Fixed IP</label><input id="manual" placeholder="(only if it doesn't appear in the list)"></div>
+  <div class="hint">Some networks block the broadcast. In that case, type the MA3's IP address here.</div>
+  <div class="row"><label for="textsize">Key text</label>
+    <select id="textsize">
+      <option value="auto">Automatic — larger on decks with small keys</option>
+      <option value="normal">Normal on every deck</option>
+      <option value="large">Large on every deck</option>
+    </select></div>
+  <div class="hint">The keys of a Stream Deck with 15 keys, a Module 15 or a Mini are much smaller than those of a Stream Deck +.
+    "Large" draws fewer and bigger lines: an executor key shows its name, the current and the next cue, and the level.
+    Applies to all CueDeck keys.</div>
+
+  <div class="section">Connection port</div>
+  <div class="row"><label for="portmode">Port</label>
+    <select id="portmode">
+      <option value="auto">Automatic (recommended)</option>
+      <option value="manual">Set manually</option>
+    </select></div>
+  <div class="row" id="portrow" hidden><label for="port">Port number</label>
+    <input id="port" type="number" min="1024" max="65535" placeholder="e.g. 8050"></div>
+  <div class="hint">CueDeck finds a free port by itself (8002 and up). Set one manually only if you need CueDeck on a
+    specific port — for example if something else on your machine uses the default.</div>
+  <button id="restart" type="button">Restart grandMA3 plugin</button>
+  <div class="result" id="restartresult"></div>
+
+  <div class="section">Set up grandMA3 (once per show file)</div>
+  <ol class="steps">
+    <li>Get the two grandMA3 files, <code>CueDeck.xml</code> and <code>CueDeck.lua</code>:<br>
+      <button id="export" type="button">Save to Desktop</button>
+      <div class="result" id="exported"></div></li>
+    <li>Copy <b>both</b> files to the plugin folder of the grandMA3 you want to control:
+      <dl class="places">
+        <dt>onPC on Windows</dt>
+        <dd><code>C:\ProgramData\MALightingTechnology\gma3_library\datapools\plugins</code></dd>
+        <dt>onPC on macOS</dt>
+        <dd><code>~/MALightingTechnology/gma3_library/datapools/plugins</code></dd>
+        <dt>Console</dt>
+        <dd>a USB stick, in the folder <code>grandMA3/gma3_library/datapools/plugins</code></dd>
+      </dl></li>
+    <li>In grandMA3, open the <b>Plugins</b> pool, press <b>Edit</b> and tap an empty pool object. Tap <b>Import</b>, choose the
+      drive (Internal, or the USB stick) and <b>CueDeck</b>, then tap <b>Import</b> again. Close the editor.</li>
+    <li>Tap the new <b>CueDeck</b> plugin. It answers "Running", and within a few seconds this key shows the name of the show.</li>
+    <li>Tap <b>CueDeck</b> once more, choose <b>Turn autostart on</b>, and save the show. From then on it starts by itself
+      every time the show is loaded.</li>
+  </ol>
+  <div class="note">The plugin is stored in the show file, so it follows the show to other consoles. No OSC and no IP addresses to
+    set up. The Stream Deck and grandMA3 talk over UDP port 8001 and 8002 (up to 8010) — allow them if a firewall asks.</div>
+
+  <script src="pi.js"></script>
+  <script>
+    const select = document.getElementById('host'), manual = document.getElementById('manual'), status = document.getElementById('status');
+    const exportButton = document.getElementById('export'), exported = document.getElementById('exported');
+    const textSize = document.getElementById('textsize');
+    const portMode = document.getElementById('portmode'), portRow = document.getElementById('portrow'), portInput = document.getElementById('port');
+    const restartBtn = document.getElementById('restart'), restartResult = document.getElementById('restartresult');
+    textSize.addEventListener('change', () => sendToPlugin({ textSize: textSize.value }));
+    window.onPluginMessage = payload => {
+      if (payload.exported) {
+        exported.className = 'result ' + (payload.exported.ok ? 'ok' : 'bad');
+        exported.textContent = payload.exported.ok ? `Saved in ${payload.exported.dir} — the folder opens by itself.`
+          : `Could not save the files: ${payload.exported.error}`;
+      }
+      const c = payload.connection;
+      if (!c) return;
+      select.length = 1;
+      for (const s of c.servers) select.add(new Option(`${s.host}${s.show ? ' – ' + s.show : ''} (${s.ip === '127.0.0.1' ? 'this machine' : s.ip})`, s.ip));
+      const fixed = c.choice !== 'auto';
+      if (fixed && !c.servers.some(s => s.ip === c.choice)) select.add(new Option(`${c.choice} (fixed IP)`, c.choice));
+      select.value = c.choice;
+      if (document.activeElement !== textSize) textSize.value = c.textSize || 'auto';
+      if (document.activeElement !== manual) manual.value = fixed && !c.servers.some(s => s.ip === c.choice) ? c.choice : '';
+      status.className = 'status ' + (c.connected && !c.wrongVersion ? 'ok' : 'bad');
+      status.textContent = c.wrongVersion ? 'Connected, but grandMA3 runs a different version of the CueDeck plugin. Delete it in grandMA3 and import the new one (steps 1–3 below).'
+        : c.connected ? `Connected to ${c.server ? c.server.host + (c.server.show ? ' – show "' + c.server.show + '"' : '') : c.ip}`
+        : c.server ? 'Found grandMA3 — connecting …'
+        : 'No grandMA3 found. Tap the CueDeck plugin in grandMA3 — or set it up with the steps below.';
+      if (c.connected && c.port) status.textContent += ` — port ${c.port}`;
+      if (document.activeElement !== portMode) { portMode.value = (c.portChoice && c.portChoice !== 'auto') ? 'manual' : 'auto'; portRow.hidden = portMode.value === 'auto'; }
+      if (document.activeElement !== portInput && typeof c.portChoice === 'number') portInput.value = c.portChoice;
+    };
+    select.addEventListener('change', () => sendToPlugin({ host: select.value }));
+    manual.addEventListener('change', () => sendToPlugin({ host: manual.value.trim() || 'auto' }));
+    exportButton.addEventListener('click', () => {
+      exported.className = 'result';
+      exported.textContent = 'Saving …';
+      sendToPlugin({ exportMa3: true });
+    });
+    portMode.addEventListener('change', () => {
+      portRow.hidden = portMode.value === 'auto';
+      if (portMode.value === 'auto') sendToPlugin({ port: 'auto' });
+      else if (portInput.value) sendToPlugin({ port: Number(portInput.value) });
+    });
+    portInput.addEventListener('change', () => { if (portInput.value) sendToPlugin({ port: Number(portInput.value) }); });
+    restartBtn.addEventListener('click', () => { restartResult.textContent = 'Restarting …'; sendToPlugin({ restart: true }); });
+  </script>
+</body>
+</html>

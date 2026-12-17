@@ -134,10 +134,19 @@ How to work with each model: [Guides](https://github.com/BerrisNO/CueDeck/wiki/G
 
 ## Install
 
-1. **Stream Deck** — double-click `app.cuedeck.streamDeckPlugin`.
-2. **grandMA3** — copy `CueDeck.xml` and `CueDeck.lua` to `gma3_library/datapools/plugins` (on the onPC computer, or
-   on a USB stick for a console), import **CueDeck** into an empty object in the Plugins pool, and tap it.
-3. Tap it once more and choose **Turn autostart on**, then save the show. From now on it starts with the show.
+CueDeck is free. Download it from the [latest release](https://github.com/BerrisNO/CueDeck/releases/latest):
+
+- **Windows:** `CueDeck-Setup-<version>.exe` installs the Stream Deck plugin and puts the grandMA3 files where
+  grandMA3 onPC looks for them. The installer is not code-signed, so Windows may say "Windows protected your PC":
+  choose **More info → Run anyway**.
+- **macOS, a console, or by hand:** `CueDeck-<version>.zip` holds every file.
+
+Then, in grandMA3:
+
+1. Import **CueDeck** into an empty object in the Plugins pool, and tap it. (Without the installer, first copy
+   `CueDeck.xml` and `CueDeck.lua` to `gma3_library/datapools/plugins` — on the onPC computer, or on a USB stick for a
+   console — and double-click `app.cuedeck.streamDeckPlugin` for the Stream Deck.)
+2. Tap it once more and choose **Turn autostart on**, then save the show. From now on it starts with the show.
 
 The plugin is stored in the show file and follows the show to other consoles. The full guide — folder paths, network
 ports, updating and troubleshooting — is in [INSTALL.md](INSTALL.md).
@@ -150,19 +159,22 @@ watch list: the objects that are on your decks right now. grandMA3 answers only 
 name, a cue, an Appearance. Every press is executed by the plugin inside grandMA3 as a normal command, so it behaves
 exactly as if you had typed it on the console.
 
-## Getting CueDeck
+## Documentation, problems and ideas
 
-CueDeck is a paid download. This repository holds the documentation, and it is the place to report a problem or ask
-for a feature — it does not contain the plugin itself.
-
-**Documentation:** the [wiki](https://github.com/BerrisNO/CueDeck/wiki) has the install guide, every action with its
-settings, how to read the keys, and an FAQ.
+The [wiki](https://github.com/BerrisNO/CueDeck/wiki) has the install guide, every action with its settings, how to
+read the keys, and an FAQ. Report a problem or ask for a feature under
+[Issues](https://github.com/BerrisNO/CueDeck/issues).
 
 The pictures on this page are not mock-ups: they are drawn by the plugin, playing a made-up show.
 
+## Source
+
+Everything is in this repository: the Stream Deck plugin and the grandMA3 plugin in `app.cuedeck.sdPlugin/`, the
+build scripts, the installer script and the tests. How to build it: [DEVELOPMENT.md](DEVELOPMENT.md).
+
 ## License
 
-CueDeck is commercial software. Copyright © 2026 CueDeck. All rights reserved — see [LICENSE](LICENSE).
+MIT — free to use, change and share. See [LICENSE](LICENSE).
 
 ---
 

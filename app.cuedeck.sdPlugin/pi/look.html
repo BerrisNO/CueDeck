@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="pi.css">
+</head>
+<body>
+  <div class="row"><label for="tag">Tag</label>
+    <select id="tag" data-setting="tag"><option value="">Loading from MA3 …</option></select></div>
+  <div class="hint" id="status">The list shows the tags in the show open in MA3. The key changes every MAtricks that has the tag you pick.</div>
+  <div class="row"><label for="look">Look</label>
+    <select id="look" data-setting="look"><option value="">Pick a look …</option></select></div>
+  <div class="hint"><b>Swipe → / ←</b>: the light runs across the fixtures from the left or right · <b>Center Out / In</b>: from the middle outward, or
+    from outside inward (Wings 2) · <b>Random</b>: random order, a new pattern on every press · <b>Together</b>: all at once.</div>
+  <div class="row"><label for="time">Start time (s)</label><input id="time" data-setting="time" type="number" min="0.05" max="10" step="0.05" placeholder="0.5"></div>
+  <div class="hint">The key sets only the <i>direction</i>. The time already in MA3 is kept — you set that with "Swipe Time" on the
+    Parameter Wheel. The start time is used only when there is no time yet.</div>
+  <div class="row"><label for="axis">Axis</label>
+    <select id="axis" data-setting="axis" data-default="X"><option>X</option><option>Y</option><option>Z</option></select></div>
+  <div class="row"><label for="label">Name</label><input id="label" data-setting="label" placeholder="(the look name)"></div>
+  <div class="hint">The square top-right lights green on the look that is active right now. Note: swipe and fade only work when the
+    bump is on a <b>Temp</b> key in MA3 — <b>Flash</b> uses no times.</div>
+  <script src="pi.js"></script>
+  <script>
+    let lastTags = null, lastConnected = false, looks = [];
+
+    function drawLooks() {
+      const select = document.getElementById('look');
+      select.length = 0;
+      select.add(new Option('Pick a look …', ''));
+      for (const l of looks) select.add(new Option(l.name, l.key));
+      select.value = settings.look ?? '';
+    }
+
+    function drawTags(tags, connected) {
+      const select = document.getElementById('tag');
+      const current = settings.tag ?? '';
+      select.length = 0;
+      select.add(new Option(tags.length ? 'Pick a tag …' : 'No tags in the show', ''));
+      for (const t of tags) {
+        const count = t.count === 0 ? 'no MAtricks yet' : t.count === 1 ? '1 MAtricks' : `${t.count} MAtricks`;
+        select.add(new Option(`${t.name} · ${count}`, t.name));
+      }
+      if (current && !tags.some(t => t.name.toLowerCase() === current.toLowerCase())) select.add(new Option(connected ? `${current} – (not in this show)` : current, current));
+      select.value = [...select.options].find(o => o.value.toLowerCase() === current.toLowerCase())?.value ?? '';
+      document.getElementById('status').textContent = !connected
+        ? 'No contact with MA3 — start CueDeck in MA3 and the tags will load.'
+        : 'The tags in the show open in MA3. The key changes every MAtricks that has the tag you pick.';
+    }
+
+    window.onSettings = () => { drawLooks(); if (lastTags) drawTags(lastTags, lastConnected); };
+    window.onPluginMessage = payload => {
+      if (payload.looks) { looks = payload.looks; drawLooks(); }
+      if (payload.tags) { lastTags = payload.tags; lastConnected = !!payload.connected; drawTags(lastTags, lastConnected); }
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+# Runtime logs
+**/logs/
+*.log
+
+# Stream Deck profile backups (personal, machine-specific)
+profile-backup-*/
+
+# Local MA3-side autostart installer (holds a machine-specific absolute path)
+MA3DeckInstall.lua
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Release packages and the installer (node build-release.js / build-installer.js)
+dist/
+
+# Starter profiles (node build-profiles.js)
+profiles/
+
+# Personal words the release check looks for (see build-release.js)
+release-check.local.json
+
+# Old store material, kept locally only
+store/
+build-addondesk.js
