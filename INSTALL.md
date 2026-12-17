@@ -7,25 +7,59 @@ CueDeck has two halves that find each other by themselves:
 
 There is no OSC to configure and there are no IP addresses to type in.
 
-CueDeck is free. Get it from the [latest release](https://github.com/BerrisNO/CueDeck/releases/latest) on GitHub.
+**In short:** install the files (step 1), import the plugin into your show and tap it (step 2). Step 1 is different
+on Windows and macOS; from step 2 on it is the same for everyone.
 
-## The quick way on Windows: the installer
+## Download
 
-Run `CueDeck-Setup-<version>.exe`. It is not code-signed, so Windows may say "Windows protected your PC": choose
-**More info → Run anyway**. The installer:
+CueDeck is free. Download it from the [latest release](https://github.com/BerrisNO/CueDeck/releases/latest) on GitHub:
 
-- installs the **Stream Deck plugin** (the Stream Deck app asks you to confirm),
-- copies `CueDeck.xml` and `CueDeck.lua` to grandMA3 onPC's plugin folder
-  (`C:\ProgramData\MALightingTechnology\gma3_library\datapools\plugins`),
-- puts the starter profiles, this guide as a PDF and a copy of the grandMA3 files in a **CueDeck** folder, reachable
-  from the Start menu.
+| You use | Download |
+| --- | --- |
+| Windows | `CueDeck-Setup-<version>.exe` — the installer. |
+| macOS | `CueDeck-<version>.zip` — every file, installed by hand. |
+| A console, or grandMA3 on another computer | The zip as well, for the two grandMA3 files. The Stream Deck computer can still use the installer. |
 
-Then go on with **Import it into your show** below — that step happens inside grandMA3 and no installer can do it for
-you. Uninstalling (Settings → Apps) removes the files again; remove the Stream Deck plugin in the Stream Deck app.
+## Requirements
 
-Everything else on this page is for installing by hand: on macOS, for a console, or from the zip.
+- Elgato **Stream Deck** software 7.1 or newer, on **Windows 10 or newer** or **macOS 13 or newer**. CueDeck is
+  developed on Windows; on macOS it has not been tried yet. A Stream Deck + is recommended for the dials.
+- What you get depends on the model. Only the Stream Deck + has dials and a touch strip, so the Encoder, the Fader with
+  its cue list, the Cue Picker and the Parameter Wheel need that model. On the small keys of a 15-key Stream Deck, a
+  Module 15 or a Mini, an executor key shows less — name, current and next cue, level — in larger text.
+  See [Stream Deck models](https://github.com/BerrisNO/CueDeck/wiki/Stream-Deck-models).
+- **grandMA3 2.5** or newer: onPC (Windows or macOS) or a console.
+- If grandMA3 runs on another machine than the Stream Deck, both must be on the same network (same subnet).
 
-## What is in the zip
+## 1. Install the files
+
+### On Windows: the installer
+
+Install the **Stream Deck app** and **grandMA3 onPC** first, if they are to run on this computer: the installer looks
+for them.
+
+1. Run `CueDeck-Setup-<version>.exe`. It is not code-signed, so Windows may say "Windows protected your PC": choose
+   **More info**, then **Run anyway**. It installs for your Windows user only and does not ask for administrator rights.
+2. If grandMA3 onPC is installed, the installer offers to **copy the grandMA3 plugin files** to grandMA3's plugin folder
+   (`C:\ProgramData\MALightingTechnology\gma3_library\datapools\plugins`). Leave it ticked.
+3. On the last page, leave **Install the Stream Deck plugin now** ticked and click **Finish**. The Stream Deck app
+   opens and asks whether to install CueDeck: confirm. (The box is not there when the Stream Deck app is not
+   installed — install it, then double-click `app.cuedeck.streamDeckPlugin` in the CueDeck folder.)
+4. In the Stream Deck app, the actions appear under **CueDeck** in the action list on the right. Drag the
+   **Connection** action onto a key: it shows whether grandMA3 has been found.
+
+The installer also puts the starter profiles, this guide as a PDF and a copy of the two grandMA3 files in a
+**CueDeck** folder (`%LOCALAPPDATA%\Programs\CueDeck`). The Start menu has a **CueDeck** group with **CueDeck folder**,
+**CueDeck Install Guide** and **Uninstall CueDeck**.
+
+grandMA3 on a **console**, or onPC on **another computer**? The installer cannot reach it. Copy `CueDeck.xml` and
+`CueDeck.lua` from the `grandMA3` folder inside the CueDeck folder to that grandMA3, as in *By hand* below.
+
+Then go on with **2. Import the plugin into your show**.
+
+### On macOS, or by hand: the zip
+
+Unzip `CueDeck-<version>.zip`. It holds:
 
 | File | What it is |
 | --- | --- |
@@ -41,29 +75,17 @@ Everything else on this page is for installing by hand: on macOS, for a console,
 | `LICENSE.txt` | The licence (MIT). |
 | `CHANGELOG.md` | What is new in each version. |
 
-## Requirements
-
-- Elgato **Stream Deck** software 7.1 or newer, on **Windows 10 or newer** or **macOS 13 or newer**. CueDeck is
-  developed on Windows; on macOS it has not been tried yet. A Stream Deck + is recommended for the dials.
-- What you get depends on the model. Only the Stream Deck + has dials and a touch strip, so the Encoder, the Fader with
-  its cue list, the Cue Picker and the Parameter Wheel need that model. On the small keys of a 15-key Stream Deck, a
-  Module 15 or a Mini, an executor key shows less — name, current and next cue, level — in larger text.
-- **grandMA3 2.5** or newer: onPC (Windows or macOS) or a console.
-- If grandMA3 runs on another machine than the Stream Deck, both must be on the same network (same subnet).
-
-## 1. Install the Stream Deck plugin
+**The Stream Deck plugin**
 
 1. Double-click `app.cuedeck.streamDeckPlugin`. The Stream Deck app opens and asks whether to install it.
 2. The actions appear under **CueDeck** in the action list on the right.
 3. Drag the **Connection** action onto a key. That key shows whether grandMA3 has been found, and its settings repeat
    the steps below.
 
-## 2. Install the grandMA3 plugin
+**The grandMA3 files**
 
-### Copy the two files
-
-Copy `CueDeck.xml` **and** `CueDeck.lua` from the `grandMA3` folder of the download into the plugin folder of the
-grandMA3 you want to control. Create the folders if they do not exist.
+Copy `CueDeck.xml` **and** `CueDeck.lua` from the `grandMA3` folder into the plugin folder of the grandMA3 you want to
+control. Create the folders if they do not exist.
 
 | grandMA3 | Folder |
 | --- | --- |
@@ -74,10 +96,12 @@ grandMA3 you want to control. Create the folders if they do not exist.
 `ProgramData` is a hidden folder on Windows: paste the path into the address bar of File Explorer. On macOS, use
 **Go > Go to Folder…** in Finder.
 
-Lost the download? Open the settings of the **Connection** key in the Stream Deck app and click **Save to Desktop**.
+Lost the files? Open the settings of the **Connection** key in the Stream Deck app and click **Save to Desktop**.
 It writes the same two files to a folder called `CueDeck for grandMA3` on your Desktop.
 
-### Import it into your show
+## 2. Import the plugin into your show
+
+This step happens inside grandMA3, once per show file. No installer can do it for you.
 
 1. In grandMA3, open a **Plugins** pool window.
 2. Press **Edit** and tap an empty pool object. The plugin editor opens.
@@ -117,8 +141,10 @@ CueDeck is made for building your own layout: every action is a building block. 
 working example to begin from — nothing in them is tied to a particular show. They show whatever is in the show
 that is open in grandMA3.
 
-Double-click the profile for your Stream Deck. It is added as a **new** profile; your own profiles are not changed.
-Change it like any other profile, or delete it.
+The profiles are in the `Profiles` folder: in the CueDeck folder after the Windows installer (Start menu → CueDeck →
+**CueDeck folder**), or in the zip. Double-click the one for your Stream Deck. It is added as a **new** profile; your
+own profiles are not changed. Change it like any other profile, or delete it. (Importing them on macOS has not been
+tried yet.)
 
 | Profile | For | What it has |
 | --- | --- | --- |
@@ -155,17 +181,39 @@ CueDeck uses two UDP ports:
 
 ## Updating
 
-1. Install the new `app.cuedeck.streamDeckPlugin` (double-click it).
-2. Copy the new `CueDeck.xml` and `CueDeck.lua` to the plugin folder, as above.
-3. In grandMA3: delete the old **CueDeck** plugin from the Plugins pool, then import the new one into the empty pool
-   object, exactly as in *Import it into your show*. Tap it to start it, and save the show. Autostart keeps working —
-   it finds the plugin by its name.
+1. **Windows:** run the new `CueDeck-Setup-<version>.exe`; it installs over the old version. Leave both boxes ticked,
+   so the Stream Deck plugin and the grandMA3 files are both replaced.
+   **By hand:** double-click the new `app.cuedeck.streamDeckPlugin`, and copy the new `CueDeck.xml` and `CueDeck.lua`
+   to the plugin folder, as above.
+2. **In grandMA3, in every show that uses CueDeck:** delete the old **CueDeck** plugin from the Plugins pool, then
+   import the new one into the empty pool object, exactly as in *Import the plugin into your show*. Tap it to start it,
+   and save the show. Autostart keeps working — it finds the plugin by its name.
 
 If the two halves are of different versions, the **Connection** key says "Update CueDeck in MA3". When grandMA3 onPC
 runs on the same computer as the Stream Deck, the Stream Deck plugin updates the running grandMA3 plugin by itself for
 the current session — but the show file still holds the old version until you import the new one.
 
+## Uninstalling
+
+- **Windows installer:** Settings → Apps → **CueDeck** → Uninstall (or Start menu → CueDeck → **Uninstall CueDeck**).
+  It removes the CueDeck folder and the two grandMA3 files it copied.
+- **The Stream Deck plugin** is removed in the Stream Deck app: in its settings, under **Plugins**, select CueDeck and
+  uninstall it.
+- **In grandMA3**, the plugin is part of each show it was imported into. Turn autostart off first (tap the plugin,
+  **Turn autostart off**), then delete the CueDeck plugin from the Plugins pool and save the show.
+
 ## Troubleshooting
+
+**Windows says "Windows protected your PC" when I run the installer.**
+The installer is not code-signed. Choose **More info**, then **Run anyway**.
+
+**The installer did not offer to copy the grandMA3 files.**
+It only offers that when grandMA3 onPC is installed on the same computer. Copy the two files from the `grandMA3` folder
+in the CueDeck folder by hand — see *By hand* above.
+
+**There was no "Install the Stream Deck plugin" box.**
+The Stream Deck app was not installed. Install it, then double-click `app.cuedeck.streamDeckPlugin` in the CueDeck
+folder.
 
 **The Connection key says "Start CueDeck in MA3".**
 The grandMA3 plugin is not running, or cannot be heard. Tap the CueDeck plugin in grandMA3. If it does run (tap it
@@ -199,5 +247,5 @@ show when grandMA3 onPC runs on the same computer as the Stream Deck.
 
 ---
 
-CueDeck is an independent product and is not affiliated with or endorsed by MA Lighting or Elgato.
+CueDeck is an independent project and is not affiliated with or endorsed by MA Lighting or Elgato.
 grandMA3 is a trademark of MA Lighting Technology GmbH; Stream Deck is a trademark of Elgato / Corsair.

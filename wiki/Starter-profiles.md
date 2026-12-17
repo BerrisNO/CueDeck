@@ -1,6 +1,6 @@
 Five ready-made profiles come with the download, one per Stream Deck model. Nothing in them is tied to a particular show: they show whatever is in the show that is open in grandMA3.
 
-**Importing:** double-click the profile for your Stream Deck in the `Profiles` folder — CueDeck Plus, 15, XL, Neo or Mini. It is added as a **new** profile; your own profiles are not changed.
+**Importing:** double-click the profile for your Stream Deck in the `Profiles` folder — CueDeck Plus, 15, XL, Neo or Mini. After the Windows installer the folder is in the CueDeck folder (Start menu → CueDeck → **CueDeck folder**); otherwise it is in the zip. It is added as a **new** profile; your own profiles are not changed.
 
 ## CueDeck Plus (Stream Deck +)
 
